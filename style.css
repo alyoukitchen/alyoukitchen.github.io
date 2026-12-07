@@ -100,3 +100,7 @@ header{direction:ltr}nav{direction:rtl}
 .tagline{min-height:26px;max-width:520px;margin:6px auto 0;color:#ddd;font-size:15px}
 .wsub{font-size:16px;margin:20px 0 8px;color:#8a5d00;border-right:4px solid var(--g);padding-right:9px}
 .hero p.hook{color:var(--g2);font-size:17px;font-weight:700;line-height:1.65;max-width:520px;margin:2px auto 18px;border-top:1px solid #3d3d3d;padding-top:14px}
+.hero p.points{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 16px;margin:0 auto 10px;max-width:520px;color:#fff;font-size:15px;font-weight:600}
+.hero p.points span{display:inline-flex;align-items:center;gap:6px}
+.hero p.points span:before{content:"✓";color:var(--g2);font-weight:700}
+.hero p.brandline{color:#9a9a9a;font-size:13px;line-height:1.6;letter-spacing:.2px;margin:0 auto 16px;max-width:520px}
