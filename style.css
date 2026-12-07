@@ -91,3 +91,5 @@ section{scroll-margin-top:72px}
 .rph2{aspect-ratio:9/16;border:1px dashed #c9b98e;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;color:#8a7a4a;padding:8px;background:#fff}
 
 @media(min-width:760px){html{background:#0b0b0b}body{max-width:720px;margin:0 auto;box-shadow:0 0 0 1px #262626}.reels{grid-template-columns:repeat(3,1fr)}.fab{right:auto;left:calc(50% + 296px)}}
+header{direction:ltr}nav{direction:rtl}
+.reels.insec{background:transparent;padding:0;margin:14px 0 0;gap:8px}
