@@ -99,3 +99,4 @@ header{direction:ltr}nav{direction:rtl}
 .wmore .btn{flex:1;text-align:center;font-size:14px;padding:11px 8px}
 .tagline{min-height:26px;max-width:520px;margin:6px auto 0;color:#ddd;font-size:15px}
 .wsub{font-size:16px;margin:20px 0 8px;color:#8a5d00;border-right:4px solid var(--g);padding-right:9px}
+.hook{color:var(--g2);font-size:17px;font-weight:700;line-height:1.65;max-width:520px;margin:2px auto 18px;border-top:1px solid #3d3d3d;padding-top:14px}
