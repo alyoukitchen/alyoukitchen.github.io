@@ -1,0 +1,20 @@
+{
+ "name": "اليو كيتشن - أبواب وشبابيك UPVC",
+ "short_name": "اليو كيتشن",
+ "description": "أبواب وشبابيك UPVC على ذوقك. إكسسوارات تركي، حديد مجلفن من الداخل. اليو كيتشن - منيا القمح، الشرقية.",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "/",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#131313",
+ "theme_color": "#131313",
+ "icons": [
+  {
+   "src": "logo.png",
+   "sizes": "420x420",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}
