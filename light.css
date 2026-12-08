@@ -1,0 +1,94 @@
+/* ===== نسخة فاتحة (معاينة) - اليو كيتشن =====
+   بتحمّل بعد style.css وبتغيّر السطح والألوان بس، من غير أي تغيير في المحتوى.
+   اللون الواحد المميز: نحاسي غامق #6b5a2e */
+
+:root{
+  --a:#6b5a2e;      /* الإكسنت */
+  --a2:#8a7440;     /* درجة أفتح منه للتفاصيل */
+  --paper:#fbf9f4;  /* سطح الصفحة */
+  --line:#e7dfd0;   /* الخطوط */
+  --ink:#1f1f1b;    /* النص الأساسي */
+  --muted:#5f5f57;  /* النص الثانوي */
+}
+
+html{background:#f3efe6}
+body{background:var(--paper);color:var(--ink);box-shadow:none}
+
+/* الهيدر */
+header{background:rgba(251,249,244,.95);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+nav a{color:var(--a)}
+nav a[style]{font-weight:700}
+
+/* العناوين */
+h2{border-right-color:var(--a);color:var(--ink)}
+.sub{color:var(--muted)}
+.wsub{color:var(--a)}
+
+/* الأزرار */
+.btn{background:var(--a);color:#fff}
+.btn.o{background:transparent;border-color:var(--a);color:var(--a)}
+
+/* الهيرو */
+.hero{background:linear-gradient(180deg,#f6f1e7 0%,#fbf9f4 100%);color:var(--ink);border-bottom:1px solid var(--line)}
+.hero h1{color:var(--ink)}
+.hero p{color:#57574f}
+.hero p.hook{color:var(--a);border-top:1px solid var(--line)}
+.hero p.points{color:var(--ink)}
+.hero p.points span:before{color:var(--a)}
+.hero p.brandline{color:#7d7d73}
+.prices .pr{background:#fff;border:1px solid var(--line);color:var(--ink);box-shadow:0 1px 2px #0000000a}
+.prices .pr b{color:var(--a)}
+.prices .pr span{color:var(--ink)}
+.prices .pr small{color:#7b7b71}
+.pnote{color:#57574f}
+.pnote b{color:var(--a)}
+
+/* الكروت والجريد */
+.card{background:#fff;border-color:var(--line)}
+.card b .i{color:var(--a)}
+.grid .card b{color:var(--ink)}
+.prod{background:#fff;border:1px solid var(--line);color:var(--ink);box-shadow:0 1px 2px #0000000a}
+.prod b{color:var(--a)}
+.prod small{color:#7b7b71}
+.steps .card:before{background:var(--a);color:#fff}
+
+/* قوائم وروابط */
+.hl{background:#fff;border-color:var(--line)}
+.hl-ic{background:#f2ecdf;color:var(--a)}
+.kv span{color:var(--muted)}
+.kv b{color:var(--ink)}
+details{background:#fff;border-color:var(--line)}
+
+/* تابس وحالة الطلب */
+.tabs button{background:#fff;border-color:var(--line);color:var(--ink)}
+.tabs button.on{background:var(--a);color:#fff;border-color:var(--a)}
+.tl li.done:before{background:var(--a)}
+.tl li.cur:before{box-shadow:0 0 0 5px #6b5a2e26}
+.bar i{background:var(--line)}
+.bar i.on{background:var(--a)}
+.total{background:#f2ecdf;color:#4a3f21;border:1px solid var(--line)}
+#totnote{color:#6b5a2e}
+.tag{background:#f4ecd9;color:#6b5a2e}
+.sum div{background:#f5f0e4}
+
+/* قسم الآراء */
+#reviews{background:#f4efe3;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#reviews h2{color:var(--ink)}
+#reviews .sub{color:#6d6d63}
+.rv{background:#fff;border:1px solid #e6ddca;box-shadow:0 1px 2px #0000000a}
+.rv:before{background:linear-gradient(90deg,transparent,var(--a2),transparent);opacity:.45}
+.rv-av{background:linear-gradient(135deg,var(--a2),var(--a));color:#fff}
+.rv-id b{color:var(--ink)}
+.rv-ver{color:var(--a)}
+.rv-stars svg{fill:var(--a2)}
+.rv-txt{color:#33332e}
+.rv-rec{color:var(--a);border-top:1px solid #ece4d3}
+.rv-meta{color:#8b8b80}
+
+/* الفوتر */
+footer{background:#f2ece0;color:#55554e;border-top:1px solid var(--line)}
+footer a{color:var(--a)}
+
+/* الشريط العلوي للمعاينة */
+.ltbar{background:#1f1f1b;color:#f0e6cf;font-size:12px;text-align:center;padding:7px 12px;letter-spacing:.2px}
+.ltbar b{color:#fff}
