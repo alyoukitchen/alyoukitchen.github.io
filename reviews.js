@@ -22,14 +22,8 @@ window.REVIEWS = [
   var VER = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.8v5.9c0 4.4-3 7.4-7 9.3-4-1.9-7-4.9-7-9.3V5.8z"/><path d="M8.8 12l2.3 2.3 4.4-4.6"/></svg>';
   var THUMB = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21V10l4.5-6.5a2 2 0 013.2 2.2L13.4 10H19a2 2 0 012 2.3l-1.2 6A2 2 0 0117.8 21H7z"/><path d="M7 10H4v11h3"/></svg>';
 
-  var DEMO = [
-    { name: 'أم محمد', text: 'عملت عندهم مطبخ بعد ما لفيت على كذا حد. الشغل نضيف والأدراج بتقفل لوحدها، والمقاس طلع مظبوط على المطبخ من غير أي قص.', stars: 5, product: 'مطبخ', demo: true },
-    { name: 'محمد عبد الله', text: 'ركّبت شبابيك UPVC للشقة كلها. الفرق في الصوت واضح، والشارع اللي كان بيعلى كنت مش سامع نفسي فيه. وسابوا المكان نضيف ورا بعضهم.', stars: 5, product: 'شبابيك UPVC', demo: true },
-    { name: 'محمود', text: 'جه البيت وقاس كل حاجة قدامي، ووراني السعر على الورق قبل ما أدفع أي حاجة. التركيب خلص في يوم ومشيوا والشغل سليم.', stars: 5, product: 'معاينة وتركيب', demo: true },
-    { name: 'أحمد', text: 'السعر كان واضح من الأول ومفيش أي حاجة اتزودت بعدين. الميعاد اللي قالولي عليه جابوه، والشغل طلع زي اللي شوفته في الصور.', stars: 5, product: 'سعر وميعاد', demo: true }
-  ];
 
-  var data = (window.RV_DEMO === true) ? DEMO : (window.REVIEWS || []);
+  var data = window.RV_ITEMS || window.REVIEWS || [];
   var sec = document.getElementById('reviews');
   var list = document.getElementById('rv-list');
   if (!sec || !list) return;
