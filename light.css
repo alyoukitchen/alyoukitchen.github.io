@@ -111,3 +111,8 @@ details{background:#fff;border-color:var(--line)}
 .why-list .wk{background:#f2ecdf;color:var(--a)}
 .why-list small{color:#6b6b62}
 .rv-demo{border-color:#ddcfae}
+
+/* روابط النص بلون الموقع */
+a{color:var(--a)}
+.kv a,.card a{text-decoration:none;border-bottom:1px solid #dccfae}
+a.btn{border-bottom:0;text-decoration:none}

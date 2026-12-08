@@ -169,3 +169,6 @@ footer{padding:24px 14px calc(26px + env(safe-area-inset-bottom,0px))}
   .pr small{font-size:10.5px}
   h2{font-size:20px}
 }
+
+/* روابط جوه الكروت (الخريطة، واتساب) بلون الموقع بدل الأزرق الافتراضي */
+.kv a{color:var(--g2);text-decoration:none;border-bottom:1px solid #ffffff2e}
