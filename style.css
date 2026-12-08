@@ -136,3 +136,36 @@ header{direction:ltr}nav{direction:rtl}
 .why-list b{display:block;font-size:15px;color:var(--ink)}
 .why-list small{display:block;color:#666;font-size:13px;line-height:1.75;margin-top:2px}
 @media(min-width:620px){.why-list{grid-template-columns:1fr 1fr}}
+
+/* ===== polish pass: إيقاع المسافات، أحجام اللمس، وثبات المقاسات ===== */
+img,video{max-width:100%}
+h1,h2,h3{line-height:1.35}
+section{padding:34px 16px}
+h2{margin:0 0 8px}
+.sub{margin:0 0 18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;line-height:1.2}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #b98a3e55;outline-offset:2px}
+header{padding:6px 14px;min-height:58px}
+nav a{min-height:44px;display:inline-flex;align-items:center}
+input,select,textarea{min-height:46px;padding:12px 13px}
+label{margin:10px 0 4px}
+.chips button,.tabs button{min-height:40px;display:inline-flex;align-items:center}
+details summary{min-height:36px;display:flex;align-items:center}
+.card,.hl,.prod,.tile,.vt,.rv{border-radius:14px}
+.grid{gap:12px}
+.kv{padding:9px 0}
+.hint{line-height:1.75}
+.fab{width:56px;height:56px;bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+footer{padding:24px 14px calc(26px + env(safe-area-inset-bottom,0px))}
+@media(max-width:380px){
+  nav{gap:10px}
+  nav a{font-size:13px}
+  header img{height:40px}
+  .prices{gap:6px}
+  .pr{padding:10px 4px}
+  .pr b{font-size:13px}
+  .pr span{font-size:18px}
+  .pr small{font-size:10.5px}
+  h2{font-size:20px}
+}

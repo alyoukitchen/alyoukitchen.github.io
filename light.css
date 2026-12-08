@@ -92,3 +92,22 @@ footer a{color:var(--a)}
 /* الشريط العلوي للمعاينة */
 .ltbar{background:#1f1f1b;color:#f0e6cf;font-size:12px;text-align:center;padding:7px 12px;letter-spacing:.2px}
 .ltbar b{color:#fff}
+
+/* تفاصيل النسخة الفاتحة */
+.btn:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline-color:#6b5a2e55}
+.chips button{background:#fff;border-color:var(--line);color:var(--ink)}
+.chips button.on{background:var(--a);color:#fff;border-color:var(--a)}
+.tile,.vt{background:#fff;border-color:var(--line)}
+.tile img{background:#f4eee1}
+.tile figcaption{color:#4a4a43}
+details{background:#fff;border-color:var(--line)}
+.kv{border-bottom-color:var(--line)}
+.sum div{background:#f5f0e4}
+.tl li:before{background:var(--line)}
+.tl li:after{background:var(--line)}
+.tl small{color:#77776e}
+.note{background:#f7eeda;color:#6b4a00}
+.why-list li{border-color:var(--line)}
+.why-list .wk{background:#f2ecdf;color:var(--a)}
+.why-list small{color:#6b6b62}
+.rv-demo{border-color:#ddcfae}
