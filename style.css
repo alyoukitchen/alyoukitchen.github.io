@@ -126,4 +126,4 @@ header{direction:ltr}nav{direction:rtl}
 .rv-rec svg{width:15px;height:15px}
 .rv-meta{margin-top:5px;color:#807d75;font-size:11.5px}
 .rv-demo{border-color:#5b4a24}
-@media(min-width:620px){.rv-list{grid-template-columns:1fr 1fr}}
+@media(min-width:620px){.rv-list{grid-template-columns:1fr 1fr}.rv-list>.rv:last-child:nth-child(odd){grid-column:1/-1}}
