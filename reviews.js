@@ -4,26 +4,26 @@
    ممنوع نألف رأي أو نغيّر في كلام العميل عشان يبان أقوى من اللي قاله.
 
    شكل الرأي:
-   { name:'اسم العميل', text:'كلام العميل بالنص', stars:5,
+   { name:'اسم العميل', text:'كلام العميل بالنص', 
      date:'2026-12-20', product:'شبابيك UPVC', source:'فيسبوك' }
 
    - name   : اسم العميل زي ما هو مكتوب (لو مش عايز اسمه الكامل، اكتب الاسم الأول + أول حرف من العيلة)
    - text   : كلامه بالنص
-   - stars  : من 1 لـ 5 (لو مش واضح، سيبها 5 ومتقولش حاجة زيادة)
+   - stars  : اختياري، من 1 لـ 5، بس لو العميل كتب تقييم فعلا. مفيش تقييم = مفيش نجوم
    - date / product / source : اختيارية، بتظهر تحت الرأي
 
    لو المصفوفة فاضية، القسم كله مش بيظهر في الصفحة خالص.
    ============================================================ */
 window.REVIEWS = [
-  { name: 'Mohamed Gamil', stars: 5, date: '10 نوفمبر', source: 'فيسبوك',
+  { name: 'Mohamed Gamil', date: '10 نوفمبر', source: 'فيسبوك',
     text: 'ما شاء الله الشغل بتاعهم كويس جدا والخامات كويسه جدا وناس محترمه شغل نظيف' },
-  { name: 'Mohamed Atef', stars: 5, date: '15 نوفمبر', source: 'فيسبوك',
+  { name: 'Mohamed Atef', date: '15 نوفمبر', source: 'فيسبوك',
     text: 'ماشاءالله اللهم ابارك شغل توب التوب' },
-  { name: 'Ahmed Diab', stars: 5, date: '16 مايو 2025', source: 'فيسبوك',
+  { name: 'Ahmed Diab', date: '16 مايو 2025', source: 'فيسبوك',
     text: 'الشغل محترم اوي وثقه معتمده' },
-  { name: 'م/اسلام وليد', stars: 5, product: 'أبواب وشبابيك UPVC', source: 'فيديو على الموقع',
+  { name: 'م/اسلام وليد', product: 'أبواب وشبابيك UPVC', source: 'فيديو على الموقع',
     text: 'شغل ممتاز، ومهندس أحمد مقصرش معانا. شغل ممتاز والله 100 100، شغل 10/10.' },
-  { name: 'م/شعبان', stars: 5, source: 'فيديو على الموقع',
+  { name: 'م/شعبان', source: 'فيديو على الموقع',
     text: 'بسم الله ما شاء الله، أحسن تعامل وأحسن شغل وأحسن مواعيد. كنا متفقين على 10 أيام تسليم واستلمنا في ست أيام. أول مرة أتعامل مع شركة محترمة زي دي، حسيت إن التعامل فيه ثقة فحولت فلوس من غير ما أعرفهم، وصدقوا معانا.' }
 ];
 
@@ -53,7 +53,8 @@ window.REVIEWS = [
   }
 
   list.innerHTML = data.map(function (d) {
-    var stars = Math.max(1, Math.min(5, parseInt(d.stars, 10) || 5));
+    var n = parseInt(d.stars, 10);
+    var starsHtml = (n >= 1 && n <= 5) ? '<div class="rv-stars" aria-label="' + n + ' من 5">' + STAR.repeat(n) + '</div>' : '';
     var name = (d.name || '').trim() || 'اسم العميل';
     var initial = name.charAt(0);
     return '<article class="rv' + (d.demo ? ' rv-demo' : '') + '">' +
@@ -63,7 +64,7 @@ window.REVIEWS = [
           '<span class="rv-ver">' + VER + (d.demo ? 'نموذج' : 'عميل موثّق') + '</span>' +
         '</div>' +
       '</div>' +
-      '<div class="rv-stars" aria-label="' + stars + ' من 5">' + STAR.repeat(stars) + '</div>' +
+      starsHtml +
       '<p class="rv-txt">' + esc(d.text) + '</p>' +
       '<div class="rv-rec">' + THUMB + 'أوصي بهذا المنتج</div>' +
       meta(d) +
