@@ -58,7 +58,8 @@ button{font-family:inherit}
 .jump::-webkit-scrollbar{display:none}
 .chip{
   appearance:none;border:1px solid var(--line);background:#fff;color:#6b6455;
-  border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600;white-space:nowrap;flex:0 0 auto;cursor:pointer;
+  border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600;white-space:nowrap;
+  flex:0 0 auto;min-width:max-content;cursor:pointer;
 }
 .chip.active{background:var(--dark);border-color:var(--dark);color:#fff}
 .chip.locked{color:#9a917f;border-style:dashed}
@@ -193,12 +194,14 @@ function el(tag,cls,text){var n=document.createElement(tag); if(cls)n.className=
 function pad(n){return n<10?('0'+n):(''+n);}
 function todayISO(){var d=new Date(); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
 function fmtDate(iso){
+  if(!iso) return 'يوم جديد';
   try{
     var d=new Date(iso+'T12:00:00');
     return new Intl.DateTimeFormat('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(d);
   }catch(e){ return iso; }
 }
 function fmtShort(iso){
+  if(!iso) return 'يوم جديد';
   try{
     var p=iso.split('-');
     return new Intl.DateTimeFormat('ar-EG',{day:'numeric',month:'short'}).format(new Date(iso+'T12:00:00'));
@@ -259,7 +262,7 @@ function newBlock(opts){
   opts=opts||{};
   var b={
     id:uid(),
-    date:opts.date||todayISO(),
+    date:(opts.date===undefined?todayISO():opts.date),
     cols:opts.cols?copyCols(opts.cols):[],
     rows:[],
     locked:!!opts.locked
@@ -274,7 +277,8 @@ function normalize(s){
   if(Array.isArray(s.blocks)){
     s.blocks.forEach(function(b){
       if(!b.id) b.id=uid();
-      if(typeof b.date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(b.date)) b.date=todayISO();
+      if(typeof b.date!=='string') b.date='';
+      if(b.date && !/^\d{4}-\d{2}-\d{2}$/.test(b.date)) b.date='';
       if(!Array.isArray(b.cols)) b.cols=[];
       if(!Array.isArray(b.rows)) b.rows=[];
       b.locked=!!b.locked;
@@ -379,7 +383,7 @@ function render(){
   blocksEl.innerHTML='';
 
   var last=state.blocks[state.blocks.length-1];
-  if(last && last.date!==todayISO()){
+  if(last && last.date && last.date!==todayISO()){
     var n=el('div','notice');
     var p=el('p',null,'آخر يوم مفتوح بتاريخ '+fmtDate(last.date)+'. تحب تفتح يوم جديد؟');
     var btn=el('button','btn small primary','يوم جديد');
@@ -403,13 +407,8 @@ function render(){
 function renderJump(){
   jumpEl.innerHTML='';
   if(state.blocks.length<2) return;
-  var seen={};
-  state.blocks.forEach(function(b){ seen[b.date]=(seen[b.date]||0)+1; });
-  var used={};
   state.blocks.forEach(function(b,i){
-    used[b.date]=(used[b.date]||0)+1;
-    var label=fmtShort(b.date)+(seen[b.date]>1?(' · '+used[b.date].toLocaleString('ar-EG')):'');
-    var c=el('button','chip'+(i===state.blocks.length-1?' active':'')+(b.locked?' locked':''),label);
+    var c=el('button','chip'+(i===state.blocks.length-1?' active':'')+(b.locked?' locked':''),fmtShort(b.date));
     c.onclick=function(){
       var t=document.getElementById('day-'+b.id);
       if(t) t.scrollIntoView({behavior:'smooth',block:'start'});
@@ -427,7 +426,7 @@ function renderBlock(b){
   var dt=el('button','day-date');
   dt.textContent=fmtDate(b.date);
   dt.onclick=function(){
-    askInput('تاريخ اليوم',b.date,'','date').then(function(v){
+    askInput('تاريخ اليوم',b.date||todayISO(),'','date').then(function(v){
       if(!v) return;
       b.date=v; saveNow(); render();
     });
@@ -443,7 +442,7 @@ function renderBlock(b){
   var del=el('button','iconbtn danger','🗑');
   del.setAttribute('aria-label','حذف اليوم');
   del.onclick=function(){
-    askChoice('حذف يوم '+fmtShort(b.date)+'؟','كل اللي مكتوب في اليوم ده هيتشال من الدفتر.',[
+    askChoice('حذف '+fmtShort(b.date)+'؟','كل اللي مكتوب في اليوم ده هيتشال من الدفتر.',[
       {label:'امسح اليوم',value:'yes',style:'danger'}
     ]).then(function(v){
       if(v!=='yes') return;
@@ -533,7 +532,20 @@ function renderTable(b){
       inp.type='text'; inp.dir='auto';
       inp.value=row.cells[col.id]||'';
       if(b.locked) inp.disabled=true;
-      inp.addEventListener('input',function(){ row.cells[col.id]=inp.value; scheduleSave(); });
+      inp.addEventListener('input',function(){
+        row.cells[col.id]=inp.value;
+        if(!b.date){
+          var t=todayISO();
+          var taken=state.blocks.some(function(x){ return x.id!==b.id && x.date===t; });
+          if(!taken){
+            b.date=t;
+            var lbl=document.querySelector('#day-'+b.id+' .day-date');
+            if(lbl) lbl.textContent=fmtDate(t);
+            renderJump();
+          }
+        }
+        scheduleSave();
+      });
       inp.addEventListener('blur',function(){ saveNow(); });
       td.appendChild(inp); rtr.appendChild(td);
     });
@@ -558,7 +570,10 @@ function renderTable(b){
 function openNewDay(){
   var last=state.blocks[state.blocks.length-1];
   if(last && !last.locked) last.locked=true;
-  var nb=newBlock({date:todayISO(), cols:last?last.cols:[newCol('البيان'),newCol('المبلغ')], rows:3});
+  if(last && !last.date) last.date=todayISO();
+  var t=todayISO();
+  var taken=state.blocks.some(function(x){ return x.date===t; });
+  var nb=newBlock({date:(taken?'':t), cols:last?last.cols:[newCol('البيان'),newCol('المبلغ')], rows:3});
   state.blocks.push(nb);
   saveNow(); scrollToLast=true; render();
 }
@@ -566,7 +581,7 @@ function openNewDay(){
 document.getElementById('newDayBtn').onclick=function(){
   var last=state.blocks[state.blocks.length-1];
   if(last && !last.locked){
-    askChoice('تقفل يوم '+fmtShort(last.date)+'؟','اليوم ده هيبقى للقراءة بس، وهيتفتح تحته بلوك جديد. تقدر ترجع تعدله في أي وقت من 🔓.',[
+    askChoice('تقفل '+fmtShort(last.date)+'؟','اليوم ده هيبقى للقراءة بس، وهيتفتح تحته بلوك جديد. تقدر ترجع تعدله في أي وقت من 🔓.',[
       {label:'اقفل وافتح يوم جديد',value:'yes',style:'primary'}
     ]).then(function(v){ if(v==='yes') openNewDay(); });
   } else {
@@ -612,7 +627,7 @@ function download(name,text,mime){
 }
 function exportBlockCSV(b){
   if(!b.cols.length){ askChoice('مفيش أعمدة','ضيف عمود الأول عشان تقدر تصدّر.',[{label:'تمام',value:'ok'}]); return; }
-  download('daftar-'+b.date+'.csv', blockToCSV(b), 'text/csv;charset=utf-8');
+  download('daftar-'+(b.date||'yawm-jadid')+'.csv', blockToCSV(b), 'text/csv;charset=utf-8');
 }
 
 function parseCSV(text){
